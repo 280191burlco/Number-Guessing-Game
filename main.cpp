@@ -1,6 +1,7 @@
 #include <iostream>
 #include <ctime>
 #include <cstdlib>
+#include <limits>
 using namespace std;
 
 int main() {
@@ -13,7 +14,7 @@ int main() {
 	srand(time(0));
 
 //Start a guess counter
-	int guesses = 0 + 1;
+	int guesses = 0;
 
 //Generate a random number from 1-100
 	int randomNum = rand() % 100 + 1;
@@ -26,6 +27,16 @@ int main() {
 //Grab the user's input and store it
 		cout << "Try to guess my number from 1 to 100: ";
 		cin >> user;
+		cin.ignore(10000, '\n');
+		guesses++;
+
+//If user enters an invalid character, remind them numbers only
+        if (cin.fail()) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Please enter a valid number! ";
+        continue;
+        }
 
 //If user enters a number less than 1 or greater than 100, remind them it is invalid
 		if (user < 1 || user > 100) {
@@ -44,7 +55,6 @@ int main() {
 		else {
 			cout << "You guessed incorrectly. The number is less than " << user << endl;
 		}
-		guesses++;
 	}
 	return 0;
 }
